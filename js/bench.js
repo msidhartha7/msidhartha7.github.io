@@ -4,20 +4,20 @@
   const canvas = $('scene'), ctx = canvas.getContext('2d'), bench = $('bench');
   const say = $('say'), hold = $('hold'), card = $('card');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const INK = '#191d22', YELLOW = '#ffc51f', COFFEE = '#4b2716', PAPER = '#f8fafa', STEEL = '#b9c7ce', DARK = '#8fa1ab';
+  const INK = '#232867', YELLOW = '#F5C451', PERI = '#5A62E6', COFFEE = '#3A41B8', PAPER = '#FFFFFF', STEEL = '#C9CDFF', DARK = '#8F96F5';
   const TAU = Math.PI * 2;
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const rand = (a, b) => a + Math.random() * (b - a);
   const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 
   const P = [
-    { id: 'investorsync', name: 'Investorsync', bag: YELLOW, fg: INK, weight: '221,000 investor profiles. Heavy bag.' },
-    { id: 'gopay', name: 'GoPay', bag: '#7fa7bb', fg: INK, weight: '35 million people a month. The scale is struggling.' },
-    { id: 'pipli', name: 'Pipli', bag: '#2b3872', fg: '#fff', liquid: '#1c2550', weight: 'One child, one grandmother and a dog.' },
-    { id: 'pause', name: 'Pause & Pitch', bag: '#dde6ea', fg: INK, weight: 'Nothing... wait for it... still nothing.' },
+    { id: 'investorsync', name: 'Investorsync', bag: PERI, fg: '#fff', weight: '221,000 investor profiles. Heavy bag.' },
+    { id: 'gopay', name: 'GoPay', bag: '#0F6B80', fg: '#fff', weight: '35 million people a month. The scale is struggling.' },
+    { id: 'pipli', name: 'Pipli', bag: '#1B1F4B', fg: '#fff', liquid: '#1B1F4B', weight: 'One child, one grandmother and a dog.' },
+    { id: 'pause', name: 'Pause & Pitch', bag: '#F2B233', fg: INK, weight: 'Nothing... wait for it... still nothing.' },
     { id: 'invoice', name: 'Invoice App', bag: PAPER, fg: INK, weight: '48 hours, start to finish.' },
-    { id: 'grimlock', name: 'Grimlock', bag: '#2a3038', fg: YELLOW, weight: '256 bits exactly. It won’t say what’s inside.' },
-    { id: 'jullay', name: 'Jullay', bag: '#b98f63', fg: INK, liquid: '#8a5a35', weight: '49 library books and one good flat white.' }
+    { id: 'grimlock', name: 'Grimlock', bag: '#A8326A', fg: '#fff', weight: '256 bits exactly. It won’t say what’s inside.' },
+    { id: 'jullay', name: 'Jullay', bag: '#27703F', fg: '#fff', liquid: '#27703F', weight: '49 library books and one good flat white.' }
   ];
 
   /* ---------- layout ---------- */
@@ -374,8 +374,8 @@
   const dot = (x, y, r, f, st = null, lw = 2) => { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); shape(f, st, lw); };
   const line = (pts, st = INK, w = 3) => { ctx.beginPath(); pts.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](p[0], p[1])); shape(null, st, w); };
   const put = (x, y, k, r, fn) => { ctx.save(); ctx.translate(x, y); ctx.rotate(r); ctx.scale(k, k); fn(); ctx.restore(); };
-  const word = (t, x, y, size, color, max, font = '"Bagel Fat One"') => {
-    ctx.font = `${size}px ${font}, system-ui`; const w = ctx.measureText(t).width; if (max && w > max) ctx.font = `${size * max / w}px ${font}, system-ui`;
+  const word = (t, x, y, size, color, max, font = '"Quicksand"') => {
+    ctx.font = `700 ${size}px ${font}, system-ui`; const w = ctx.measureText(t).width; if (max && w > max) ctx.font = `700 ${size * max / w}px ${font}, system-ui`;
     ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, x, y);
   };
 
@@ -385,8 +385,8 @@
     pipli: () => { ctx.beginPath(); ctx.arc(0, 0, 18, .5, 4.2); ctx.quadraticCurveTo(-6, 6, 15.8, 8.6); shape(YELLOW, null); dot(12, -10, 2.5, '#fff'); dot(3, -2, 1.8, '#fff'); },
     pause: c => { rr(-14, -17, 10, 34, 5, c, null); rr(4, -17, 10, 34, 5, YELLOW, c, 2.5); },
     invoice: c => { poly([[-14, -18], [14, -18], [14, 18], [7, 12], [0, 18], [-7, 12], [-14, 18]], YELLOW, c, 2.5); line([[-7, -9], [7, -9]], c, 2.5); line([[-7, -1], [4, -1]], c, 2.5); },
-    grimlock: c => { ctx.beginPath(); ctx.arc(0, -4, 9, Math.PI, 0); shape(null, c, 4); rr(-15, -4, 30, 22, 5, c, null); dot(0, 7, 4, '#2a3038'); },
-    jullay: c => { poly([[-20, 15], [-4, -14], [4, -1], [9, -7], [20, 15]], PAPER, c, 2.5); poly([[-9.5, -4], [-4, -14], [2, -4], [-4, -1]], c, null); }
+    grimlock: c => { ctx.beginPath(); ctx.arc(0, -4, 9, Math.PI, 0); shape(null, c, 4); rr(-15, -4, 30, 22, 5, c, null); dot(0, 7, 4, '#A8326A'); },
+    jullay: c => { poly([[-20, 15], [-4, -14], [4, -1], [9, -7], [20, 15]], '#7FC59A', c, 2.5); poly([[-9.5, -4], [-4, -14], [2, -4], [-4, -1]], c, null); }
   };
 
   const drawBag = b => put(b.x, b.y, L.s, b.r, () => {
@@ -402,12 +402,12 @@
 
   const drawGrinder = () => {
     // beans sit behind the glass hopper
-    for (const b of beans) { ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a); ctx.scale(L.s, L.s); ctx.beginPath(); ctx.ellipse(0, 0, 8.5, 6, 0, 0, TAU); shape('#6b3c22', INK, 1.6); line([[-6, -1], [0, 1], [6, -1]], INK, 1.4); ctx.restore(); }
+    for (const b of beans) { ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a); ctx.scale(L.s, L.s); ctx.beginPath(); ctx.ellipse(0, 0, 8.5, 6, 0, 0, TAU); shape('#5A62E6', INK, 1.6); line([[-6, -1], [0, 1], [6, -1]], INK, 1.4); ctx.restore(); }
     put(L.grinder, L.floor, L.s, 0, () => {
     poly([[-64, -218], [64, -218], [18, -138], [-18, -138]], 'rgba(255,255,255,.28)'); line([[-68, -218], [68, -218]], INK, 6);
     line([[-44, -204], [-20, -160]], 'rgba(255,255,255,.8)', 4);
     poly([[48, -104], [84, -96], [84, -82], [48, -80]], STEEL);
-    rr(-58, -138, 116, 132, 14, YELLOW); rr(-66, -12, 132, 12, 5, INK, null);
+    rr(-58, -138, 116, 132, 14, PERI); rr(-66, -12, 132, 12, 5, INK, null);
     dot(0, -66, 43, PAPER, INK, 3);
     if (S.phase === 'grind') { ctx.beginPath(); ctx.arc(0, -66, 50, -Math.PI / 2, -Math.PI / 2 + TAU * clamp(S.grind)); shape(null, COFFEE, 7); }
     ctx.save(); ctx.translate(0, -66); ctx.rotate(S.wheel - .7); line([[0, 0], [31, 0]], INK, 9); dot(0, 0, 8, INK); dot(31, 0, 12, COFFEE, INK, 3); ctx.restore();
@@ -416,7 +416,7 @@
 
   const drawCup = (c, fill, p) => put(c.x, c.y, c.k, 0, () => {
     const id = p && p.id, top = -84, w = 42;
-    ctx.beginPath(); ctx.arc(w + 4, -46, 17, -1.35, 1.35); shape(null, INK, 11); ctx.beginPath(); ctx.arc(w + 4, -46, 17, -1.4, 1.4); shape(null, '#e3ecef', 5);
+    ctx.beginPath(); ctx.arc(w + 4, -46, 17, -1.35, 1.35); shape(null, INK, 11); ctx.beginPath(); ctx.arc(w + 4, -46, 17, -1.4, 1.4); shape(null, '#E9EDFF', 5);
     const glass = () => { ctx.beginPath(); ctx.moveTo(-w, top); ctx.lineTo(-w + 4, -14); ctx.quadraticCurveTo(-w + 5, 0, -w + 20, 0); ctx.lineTo(w - 20, 0); ctx.quadraticCurveTo(w - 5, 0, w - 4, -14); ctx.lineTo(w, top); ctx.closePath(); };
     glass(); shape('rgba(255,255,255,.4)', null);
     if (fill > 0) {
@@ -425,7 +425,7 @@
       const deep = f => y + 8 + f * (-8 - y);
       if (id === 'pipli') for (let i = 0; i < 9; i++) dot(-30 + (i * 23) % 62, deep((i * .37) % 1), 1.6 + Math.sin(S.clock * 3 + i) * .9, i % 3 ? '#fff' : YELLOW);
       if (id === 'investorsync') for (let i = 0; i < 12; i++) dot(-29 + (i * 19) % 60, deep((i * .29) % 1), 3.4, YELLOW);
-      if (id === 'gopay') for (let i = 0; i < 6; i++) rr(-28 + (i * 21) % 52, deep((i * .4) % .85) + Math.sin(S.clock * 2 + i) * 1.5, 10, 10, 3, i % 2 ? '#7fa7bb' : PAPER, null);
+      if (id === 'gopay') for (let i = 0; i < 6; i++) rr(-28 + (i * 21) % 52, deep((i * .4) % .85) + Math.sin(S.clock * 2 + i) * 1.5, 10, 10, 3, i % 2 ? '#9EA4FF' : PAPER, null);
       if (id === 'grimlock') { ctx.font = '700 11px ui-monospace, Menlo, monospace'; ctx.fillStyle = YELLOW; ctx.textAlign = 'center'; for (let i = 0; i < 12; i++) ctx.fillText('x7#Q9z&K2f%R'[(i + Math.floor(S.clock * 3)) % 12], -27 + (i % 4) * 18, deep(.12 + Math.floor(i / 4) * .32)); }
       if (id === 'jullay') { ctx.save(); ctx.translate(0, -30); if (fill > .7) icon.jullay(INK); ctx.restore(); }
       ctx.restore();
@@ -454,40 +454,40 @@
       cone(); shape(PAPER, null);
       ctx.save(); cone(); ctx.clip();
       const has = S.phase === 'grind' ? S.grind : S.phase === 'pour' ? 1 : 0;
-      if (has) { const y = -140 - 38 * has, bloom = S.phase === 'pour' ? Math.sin(S.clock * 5) * 2 * S.flow : 0; ctx.beginPath(); ctx.moveTo(-70, y); ctx.quadraticCurveTo(0, y - 12 - bloom, 70, y); ctx.lineTo(70, -130); ctx.lineTo(-70, -130); ctx.closePath(); shape('#3a1d10', null); }
+      if (has) { const y = -140 - 38 * has, bloom = S.phase === 'pour' ? Math.sin(S.clock * 5) * 2 * S.flow : 0; ctx.beginPath(); ctx.moveTo(-70, y); ctx.quadraticCurveTo(0, y - 12 - bloom, 70, y); ctx.lineTo(70, -130); ctx.lineTo(-70, -130); ctx.closePath(); shape('#232867', null); }
       if (S.bed > .02) {
-        const y = -176 - S.bed * 52; ctx.beginPath(); ctx.moveTo(-70, y); for (let x = -70; x <= 70; x += 14) ctx.lineTo(x, y + Math.sin(S.clock * 9 + x * .11) * 2.4 * S.flow); ctx.lineTo(70, -170); ctx.lineTo(-70, -170); ctx.closePath(); shape(p && p.id === 'pipli' ? 'rgba(43,56,114,.85)' : 'rgba(122,74,44,.8)', null);
+        const y = -176 - S.bed * 52; ctx.beginPath(); ctx.moveTo(-70, y); for (let x = -70; x <= 70; x += 14) ctx.lineTo(x, y + Math.sin(S.clock * 9 + x * .11) * 2.4 * S.flow); ctx.lineTo(70, -170); ctx.lineTo(-70, -170); ctx.closePath(); shape(p && p.id === 'pipli' ? 'rgba(38,43,99,.85)' : 'rgba(90,98,230,.8)', null);
         for (let i = 0; i < 5; i++) dot(Math.cos(S.clock * 2.4 + i * 1.26) * 26, y + 4 + Math.sin(S.clock * 2.4 + i * 1.26) * 3, 3, 'rgba(255,240,220,.6)');
       }
       ctx.restore(); cone(); shape(null, INK, 3); line([[-68, -232], [68, -232]], INK, 5);
-      for (const x of [-30, 0, 30]) line([[x, -224], [x * .45, -186]], 'rgba(25,29,34,.16)', 2);
+      for (const x of [-30, 0, 30]) line([[x, -224], [x * .45, -186]], 'rgba(35,40,103,.16)', 2);
     });
     if (S.flow > .15) {
       const s = L.s, q = L.ks, k = S.kettle, c = Math.cos(k.r), n = Math.sin(k.r), sx = k.x + (-84 * c + 80 * n) * q, sy = k.y + (-84 * n - 80 * c) * q;
-      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(sx - 9 * s, sy + 8 * s, sx - 10 * s, L.floor - (180 + S.bed * 48) * s); shape(null, '#f4fbff', 8 * S.flow * s); ctx.strokeStyle = '#8fc1d8'; ctx.lineWidth = 3 * S.flow * s; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(sx - 9 * s, sy + 8 * s, sx - 10 * s, L.floor - (180 + S.bed * 48) * s); shape(null, '#f4fbff', 8 * S.flow * s); ctx.strokeStyle = '#9EA4FF'; ctx.lineWidth = 3 * S.flow * s; ctx.stroke();
     }
   };
 
   const drawKettle = () => put(S.kettle.x, S.kettle.y, L.ks, S.kettle.r, () => {
     const shake = S.whistle > 0 ? Math.sin(S.clock * 60) * 1.6 : 0; ctx.translate(shake, 0);
-    ctx.beginPath(); ctx.moveTo(-34, -22); ctx.bezierCurveTo(-74, -22, -48, -78, -84, -80); shape(null, INK, 13); ctx.beginPath(); ctx.moveTo(-34, -22); ctx.bezierCurveTo(-74, -22, -48, -78, -83, -80); shape(null, '#e6eef1', 7);
+    ctx.beginPath(); ctx.moveTo(-34, -22); ctx.bezierCurveTo(-74, -22, -48, -78, -84, -80); shape(null, INK, 13); ctx.beginPath(); ctx.moveTo(-34, -22); ctx.bezierCurveTo(-74, -22, -48, -78, -83, -80); shape(null, '#F6F7FF', 7);
     ctx.beginPath(); ctx.moveTo(26, -70); ctx.bezierCurveTo(78, -80, 78, -26, 60, -10); shape(null, INK, 10);
-    poly([[-32, -74], [32, -74], [46, -2], [-46, -2]], '#e6eef1'); poly([[14, -73], [32, -74], [46, -2], [24, -2]], DARK, null); poly([[-32, -74], [32, -74], [46, -2], [-46, -2]], null);
+    poly([[-32, -74], [32, -74], [46, -2], [-46, -2]], '#F6F7FF'); poly([[14, -73], [32, -74], [46, -2], [24, -2]], DARK, null); poly([[-32, -74], [32, -74], [46, -2], [-46, -2]], null);
     rr(-34, -84, 68, 11, 5, STEEL); dot(0, -90, 7, INK); line([[-20, -62], [-28, -16]], '#fff', 5);
   });
 
   const drawTray = () => {
     const [a, b, y] = L.tray, s = L.s;
-    if (!L.wide) { ctx.fillStyle = '#93a6b0'; ctx.fillRect(0, y + 5, L.W, L.H); line([[0, y + 5], [L.W, y + 5]], INK, 3); }
-    rr(a - 10, y - 5, b - a + 20, 10, 5, YELLOW);
-    for (let i = trayCups.length; i < P.length; i++) { ctx.setLineDash([3, 5]); rr(slot(i) - 14 * s, y - 38 * s, 28 * s, 32 * s, 5, null, 'rgba(25,29,34,.35)', 1.6); ctx.setLineDash([]); }
+    if (!L.wide) { ctx.fillStyle = '#C9CDFF'; ctx.fillRect(0, y + 5, L.W, L.H); line([[0, y + 5], [L.W, y + 5]], INK, 3); }
+    rr(a - 10, y - 5, b - a + 20, 10, 5, PERI);
+    for (let i = trayCups.length; i < P.length; i++) { ctx.setLineDash([3, 5]); rr(slot(i) - 14 * s, y - 38 * s, 28 * s, 32 * s, 5, null, 'rgba(35,40,103,.35)', 1.6); ctx.setLineDash([]); }
     for (const c of trayCups) {
       ctx.save(); ctx.translate(c.x, y - 5); ctx.rotate(Math.sin(S.clock * 22) * c.tilt * .3); ctx.translate(-c.x, -(y - 5));
       if (c.special) { drawCup({ x: c.x, y: y - 5, k: .44 * s }, .9, { liquid: YELLOW }); for (let i = 0; i < 3; i++) dot(c.x + (i - 1) * 9 * s, y - 52 * s - ((S.clock * 14 + i * 7) % 20), 2 * s, YELLOW, INK, 1); }
       else drawCup({ x: c.x, y: y - 5, k: .4 * s }, .95, c.p);
       ctx.restore();
     }
-    if (L.sign) { const { x, y: q } = L.sign; line([[x - 50, q - 190], [x - 50, q - 34]], INK, 2.5); line([[x + 50, q - 190], [x + 50, q - 34]], INK, 2.5); rr(x - 86, q - 36, 172, 84, 10, INK, null); word('Served', x, q - 12, 20, '#cfdae0'); word(`${served} of ${P.length}`, x, q + 20, 32, YELLOW); }
+    if (L.sign) { const { x, y: q } = L.sign; line([[x - 50, q - 190], [x - 50, q - 34]], INK, 2.5); line([[x + 50, q - 190], [x + 50, q - 34]], INK, 2.5); rr(x - 86, q - 36, 172, 84, 10, INK, null); word('Served', x, q - 12, 20, '#E9EDFF'); word(`${served} of ${P.length}`, x, q + 20, 32, YELLOW); }
   };
 
   const lampTransform = fn => { ctx.save(); ctx.translate(L.lamp.x, -20); ctx.rotate(S.swing); ctx.translate(0, L.lamp.y + 20); fn(); ctx.restore(); };
@@ -498,7 +498,7 @@
   });
 
   const drawBits = () => { for (const b of bits) {
-    if (b.k === 'ground') dot(b.x, b.y, 2.4 * L.s, '#3a1d10');
+    if (b.k === 'ground') dot(b.x, b.y, 2.4 * L.s, '#232867');
     if (b.k === 'splash') dot(b.x, b.y, 4 * L.s, COFFEE);
     if (b.k === 'steam') { const k = 1 - b.life / b.max; ctx.globalAlpha = .6 * (1 - k); dot(b.x + Math.sin(S.clock * 3 + b.y * .05) * 6, b.y, (6 + k * 16) * L.s, '#fff'); ctx.globalAlpha = 1; }
   } };
@@ -507,9 +507,9 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.save(); ctx.scale(view, view); ctx.translate(ox, 0); ctx.lineJoin = ctx.lineCap = 'round';
     const n = S.night, mix = (a, b) => Math.round(a + (b - a) * n); // night wall lands on the page colour once shaded
-    ctx.fillStyle = `rgb(${mix(213, 46)},${mix(224, 60)},${mix(229, 89)})`; ctx.fillRect(-ox, 0, L.W + 2 * ox, L.H);
+    ctx.fillStyle = `rgb(${mix(233, 68)},${mix(237, 74)},${mix(255, 157)})`; ctx.fillRect(-ox, 0, L.W + 2 * ox, L.H);
     // bench top
-    ctx.fillStyle = '#aebec6'; ctx.fillRect(-ox, L.floor, L.W + 2 * ox, L.H); ctx.fillStyle = '#e9f0f3'; ctx.fillRect(-ox, L.floor, L.W + 2 * ox, 12); line([[-ox - 5, L.floor], [L.W + ox + 5, L.floor]], INK, 3); line([[-ox - 5, L.floor + 13], [L.W + ox + 5, L.floor + 13]], INK, 2);
+    ctx.fillStyle = '#C9CDFF'; ctx.fillRect(-ox, L.floor, L.W + 2 * ox, L.H); ctx.fillStyle = '#F6F7FF'; ctx.fillRect(-ox, L.floor, L.W + 2 * ox, 12); line([[-ox - 5, L.floor], [L.W + ox + 5, L.floor]], INK, 3); line([[-ox - 5, L.floor + 13], [L.W + ox + 5, L.floor + 13]], INK, 2);
     for (const [a, b, y] of L.rails) { const x = L.wide ? -ox - 20 : a; rr(x, y - 5, b - x, 9, 4.5, DARK, INK, 2.5); }
     drawTray();
     drawBrewer();
@@ -540,7 +540,7 @@
   new ResizeObserver(() => layout()).observe(bench);
   addEventListener('resize', () => { if (L.wide) layout(); });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); else { hush(); S.holding = false; } }).observe(canvas);
-  document.fonts.load('16px "Bagel Fat One"').then(() => { dirty = true; }).catch(() => {});
+  document.fonts.load('700 16px "Quicksand"').then(() => { dirty = true; }).catch(() => {});
   still.addEventListener('change', () => { dirty = true; });
   if (!still.matches) bags.forEach((b, i) => setTimeout(() => { b.vr = 2.2; }, 200 + i * 90)); // hello
   wake();

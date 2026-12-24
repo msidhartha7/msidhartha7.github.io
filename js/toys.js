@@ -133,7 +133,7 @@
       const next = el('button', { type: 'button', className: 'btn do', textContent: 'Another story' });
       input.addEventListener('input', draw);
       next.addEventListener('click', () => { n = (n + 1) % tales.length; draw(); });
-      root.append(el('div', { className: 'story' }, el('p', { className: 'title' }, who, rest),
+      root.append(el('div', { className: 'story', 'data-theme': 'night' }, el('p', { className: 'title' }, who, rest),
         el('label', { htmlFor: id, textContent: 'Who is going to bed?' }), input, next,
         el('p', { className: 'fine', textContent: 'Sample titles. The name stays on this page.' })));
       draw();
@@ -203,7 +203,7 @@
     lock(root) {
       const id = 'msg' + ++uid;
       const input = el('input', { type: 'text', id, maxLength: 80, value: 'the good beans are behind the oats', autocomplete: 'off' });
-      const out = el('p', { className: 'cipher', role: 'status', textContent: 'Lock it to see what a snoop would see.' });
+      const out = el('p', { className: 'cipher', 'data-theme': 'night', role: 'status', textContent: 'Lock it to see what a snoop would see.' });
       const btn = el('button', { type: 'button', className: 'btn do', textContent: 'Lock it' });
       let sealed = null;
       const reset = () => { sealed = null; btn.textContent = 'Lock it'; };
