@@ -1,996 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sidhartha Mallick — Product Engineer & Founder</title>
-  <meta name="description" content="Product Engineer & Founder building at the intersection of Agentic Systems, Compliance, and Privacy. Creator of Lookover, The Invoice App, and InvestorSync." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
-  <style>
-    :root {
-      --bg: #0f172a;
-      --bg2: #111827;
-      --surface: #1e293b;
-      --surface2: #263348;
-      --border: rgba(255,255,255,0.08);
-      --border2: rgba(255,255,255,0.14);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --faint: #475569;
-      --accent: #3b82f6;
-      --accent2: #2563eb;
-      --accent-glow: rgba(59,130,246,0.16);
-      --purple: #a855f7;
-      --purple2: #9333ea;
-      --purple-dim: rgba(168,85,247,0.12);
-      --pink: #ec4899;
-      --pink-dim: rgba(236,72,153,0.10);
-      --amber: #f59e0b;
-      --amber-dim: rgba(245,158,11,0.12);
-      --green: #22c55e;
-      --green-dim: rgba(34,197,94,0.10);
-      --red: #ef4444;
-      --red-dim: rgba(239,68,68,0.10);
-
-      --font-display: 'Bebas Neue', sans-serif;
-      --font-body: 'Fraunces', Georgia, serif;
-      --font-mono: 'IBM Plex Mono', monospace;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 15px;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-      opacity: 0.02;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Ambient glow — top center, matching privyy.io hero */
-    body::after {
-      content: '';
-      position: fixed;
-      top: -120px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 700px;
-      height: 400px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center,
-        rgba(59,130,246,0.08) 0%,
-        rgba(168,85,247,0.06) 40%,
-        transparent 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Gradient text utility */
-    .gradient-text {
-      background: linear-gradient(to right, #3b82f6, #a855f7, #ec4899);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    a { color: #3b82f6; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 24px;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* ─── ALERT BAR ─────────────────────────────────── */
-    .alert-bar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: linear-gradient(to right, #1d4ed8, #7e22ce);
-      padding: 9px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #fff;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-    }
-
-    .alert-bar .dot {
-      width: 6px; height: 6px;
-      background: var(--amber);
-      border-radius: 50%;
-      flex-shrink: 0;
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(0.7); }
-    }
-
-    /* ─── HERO ──────────────────────────────────────── */
-    .hero {
-      padding: 72px 0 56px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(48px, 9vw, 112px);
-      line-height: 0.92;
-      letter-spacing: 0.02em;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .hero h1 span {
-      background: linear-gradient(to right, #3b82f6, #a855f7, #ec4899);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero-subtitle {
-      font-family: var(--font-display);
-      font-size: clamp(15px, 2.2vw, 19px);
-      color: var(--muted);
-      margin: 20px 0 40px;
-      max-width: 580px;
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border2);
-      border-radius: 8px;
-      overflow: hidden;
-      margin-bottom: 36px;
-    }
-
-    .stat-block {
-      background: var(--surface);
-      padding: 20px 22px;
-      animation: fadeIn 0.6s ease both;
-      position: relative;
-    }
-
-    .stat-block::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(to right, transparent, rgba(59,130,246,0.4), transparent);
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-
-    .stat-block:hover::before { opacity: 1; }
-
-    .stat-block:nth-child(1) { animation-delay: 0.1s; }
-    .stat-block:nth-child(2) { animation-delay: 0.2s; }
-    .stat-block:nth-child(3) { animation-delay: 0.3s; }
-    .stat-block:nth-child(4) { animation-delay: 0.4s; }
-
-    .stat-block:hover { background: var(--surface2); }
-
-    .stat-number {
-      font-family: var(--font-display);
-      font-size: 36px;
-      line-height: 1;
-      background: linear-gradient(to right, #3b82f6, #a855f7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 4px;
-    }
-
-    .stat-label {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .hero-cta {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 22px;
-      border-radius: 5px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: all 0.2s;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: linear-gradient(to right, #2563eb, #9333ea);
-      color: #fff;
-      border: 1px solid transparent;
-      box-shadow: 0 4px 16px rgba(59,130,246,0.25);
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(to right, #1d4ed8, #7e22ce);
-      box-shadow: 0 6px 24px rgba(59,130,246,0.38);
-      text-decoration: none;
-    }
-
-    .btn-ghost {
-      background: rgba(30,41,59,0.5);
-      color: var(--muted);
-      border: 1px solid var(--border2);
-      backdrop-filter: blur(4px);
-    }
-
-    .btn-ghost:hover {
-      color: var(--text);
-      border-color: rgba(148,163,184,0.4);
-      background: rgba(30,41,59,0.8);
-      text-decoration: none;
-    }
-
-    /* ─── SECTION HEADERS ───────────────────────────── */
-    .section {
-      padding: 64px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 40px;
-    }
-
-    .section-number {
-      font-family: var(--font-display);
-      font-size: 13px;
-      letter-spacing: 0.15em;
-      color: var(--faint);
-    }
-
-    .section-badge {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 3px;
-      border: 1px solid;
-    }
-
-    .badge-blue { color: var(--accent); border-color: rgba(59,130,246,0.3); background: var(--accent-glow); }
-    .badge-amber { color: var(--amber); border-color: rgba(245,158,11,0.3); background: var(--amber-dim); }
-    .badge-green { color: var(--green); border-color: rgba(34,197,94,0.25); background: var(--green-dim); }
-    .badge-purple { color: var(--purple); border-color: rgba(168,85,247,0.3); background: var(--purple-dim); }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(22px, 3.5vw, 34px);
-      letter-spacing: 0.03em;
-      color: var(--text);
-      flex: 1;
-    }
-
-    .section-rule {
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
-    /* ─── FEATURE CARD (Lookover) ───────────────────── */
-    .feature-card {
-      background: var(--surface);
-      border: 1px solid var(--border2);
-      border-left: 3px solid #3b82f6;
-      border-radius: 8px;
-      padding: 32px 36px;
-      animation: fadeIn 0.6s ease both;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .feature-card:hover {
-      border-left-color: #a855f7;
-      box-shadow: 0 0 0 1px rgba(59,130,246,0.1), 0 8px 32px rgba(59,130,246,0.08);
-    }
-
-    .feature-card-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    .feature-card h3 {
-      font-family: var(--font-display);
-      font-size: 26px;
-      letter-spacing: 0.04em;
-      background: linear-gradient(to right, #f1f5f9, #cbd5e1);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 10px;
-    }
-
-    .feature-card .tagline {
-      font-size: 16px;
-      color: var(--muted);
-      font-style: italic;
-      margin-bottom: 20px;
-      font-weight: 300;
-    }
-
-    .feature-card p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 10px;
-    }
-
-    .feature-card p strong {
-      color: var(--text);
-      font-weight: 600;
-      font-style: normal;
-    }
-
-    .feature-card-footer {
-      margin-top: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 20px;
-      background: var(--amber-dim);
-      color: var(--amber);
-      border: 1px solid rgba(245,158,11,0.25);
-    }
-
-    .status-dot {
-      width: 5px; height: 5px;
-      border-radius: 50%;
-      background: var(--amber);
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    /* ─── VENTURE CARDS ─────────────────────────────── */
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 26px 28px;
-      transition: border-color 0.2s, background 0.2s;
-      animation: fadeIn 0.6s ease both;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card:hover {
-      background: var(--surface2);
-      border-color: var(--border2);
-    }
-
-    .card.amber { border-left: 3px solid var(--amber); }
-    .card.green { border-left: 3px solid var(--green); }
-    .card.purple { border-left: 3px solid var(--purple); }
-    .card.blue { border-left: 3px solid var(--accent); }
-
-    .card-label {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .card h4 {
-      font-family: var(--font-display);
-      font-size: 20px;
-      letter-spacing: 0.04em;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    .card-date {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--faint);
-      letter-spacing: 0.1em;
-      margin-bottom: 14px;
-    }
-
-    .card p {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.65;
-      flex: 1;
-    }
-
-    .card-metrics {
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .metric {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .metric strong {
-      display: block;
-      font-size: 15px;
-      color: var(--text);
-      letter-spacing: 0;
-      font-family: var(--font-display);
-      margin-bottom: 2px;
-    }
-
-    .metric span { color: var(--faint); }
-
-    .card-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      margin-top: 16px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      background: linear-gradient(to right, #3b82f6, #a855f7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .card-link:hover { text-decoration: underline; }
-    .card-link::after { content: '↗'; font-size: 12px; }
-
-    /* ─── EXPERIENCE BLOCK ──────────────────────────── */
-    .exp-block {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 30px 32px;
-      margin-bottom: 16px;
-      animation: fadeIn 0.6s ease both;
-      transition: border-color 0.2s;
-    }
-
-    .exp-block:hover { border-color: var(--border2); }
-
-    .exp-block.blue { border-left: 3px solid #3b82f6; }
-    .exp-block.amber { border-left: 3px solid var(--amber); }
-
-    .exp-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .exp-header h4 {
-      font-family: var(--font-display);
-      font-size: 20px;
-      letter-spacing: 0.04em;
-      color: var(--text);
-    }
-
-    .exp-header .exp-meta {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    .exp-block ul {
-      list-style: none;
-      padding: 0;
-    }
-
-    .exp-block ul li {
-      font-size: 14px;
-      color: var(--muted);
-      padding: 5px 0;
-      padding-left: 18px;
-      position: relative;
-      line-height: 1.6;
-    }
-
-    .exp-block ul li::before {
-      content: '→';
-      position: absolute;
-      left: 0;
-      background: linear-gradient(to right, #3b82f6, #a855f7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      font-family: var(--font-mono);
-      font-size: 12px;
-    }
-
-    /* ─── MODULE CARDS ──────────────────────────────── */
-    .module-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-
-    .module-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 26px 28px;
-      transition: border-color 0.2s, background 0.2s;
-      animation: fadeIn 0.6s ease both;
-    }
-
-    .module-card:hover {
-      background: var(--surface2);
-      border-color: var(--border2);
-    }
-
-    .module-card.green { border-left: 3px solid var(--green); }
-    .module-card.purple { border-left: 3px solid #a855f7; }
-
-    .module-label {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--green);
-      margin-bottom: 8px;
-    }
-
-    .module-label.purple-label { color: var(--purple); }
-    .module-label.blue-label { color: var(--accent); }
-
-    .module-card h4 {
-      font-family: var(--font-display);
-      font-size: 20px;
-      letter-spacing: 0.04em;
-      color: var(--text);
-      margin-bottom: 12px;
-    }
-
-    .code-block {
-      background: #0a0c10;
-      border: 1px solid rgba(34,197,94,0.15);
-      border-left: 2px solid var(--green);
-      border-radius: 5px;
-      padding: 12px 14px;
-      margin: 12px 0;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--green);
-      line-height: 1.7;
-    }
-
-    .module-card p {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    /* ─── INTERESTS ─────────────────────────────────── */
-    .interest-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .interest-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 26px 28px;
-      animation: fadeIn 0.6s ease both;
-      transition: border-color 0.2s;
-    }
-
-    .interest-card:hover { border-color: var(--border2); }
-
-    .interest-icon {
-      font-size: 28px;
-      margin-bottom: 14px;
-    }
-
-    .interest-card h4 {
-      font-family: var(--font-display);
-      font-size: 18px;
-      letter-spacing: 0.04em;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .interest-card p {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    /* ─── FOOTER ─────────────────────────────────────── */
-    footer {
-      padding: 40px 0;
-      position: relative;
-      z-index: 1;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .footer-name {
-      font-family: var(--font-display);
-      font-size: 16px;
-      letter-spacing: 0.08em;
-      background: linear-gradient(to right, #3b82f6, #a855f7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .footer-meta {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--faint);
-    }
-
-    /* ─── ANIMATIONS ─────────────────────────────────── */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ─── RESPONSIVE ─────────────────────────────────── */
-    @media (max-width: 640px) {
-      .hero { padding: 48px 0 40px; }
-      .card-grid, .module-grid, .interest-grid { grid-template-columns: 1fr; }
-      .hero-stats { grid-template-columns: repeat(2, 1fr); }
-      .alert-bar { font-size: 9px; gap: 10px; text-align: center; flex-wrap: wrap; justify-content: center; }
-      .section-header { flex-wrap: wrap; }
-      .section-rule { display: none; }
-      .feature-card { padding: 22px 20px; }
-      .exp-block { padding: 22px 20px; }
-    }
-
-    /* ─── PRINT ──────────────────────────────────────── */
-    @media print {
-      body { background: #fff; color: #111; }
-      .alert-bar { position: static; background: #1e40af; }
-      body::before { display: none; }
-      .card, .exp-block, .module-card, .feature-card, .interest-card {
-        background: #f9fafb; border-color: #e5e7eb;
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sidhartha Mallick: products, slowly brewed</title>
+  <meta name="description" content="Sidhartha Mallick co-founded Investorsync and builds the mini apps platform at GoPay. Pick a bag of beans and brew the story behind each project.">
+  <link rel="canonical" href="https://msidhartha7.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://msidhartha7.github.io/">
+  <meta property="og:title" content="Sidhartha Mallick: products, slowly brewed">
+  <meta property="og:description" content="Co-founder of Investorsync, engineer at GoPay. Every project here is a bag of beans. Brew one.">
+  <meta property="og:image" content="https://msidhartha7.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@m_sidhartha07">
+  <meta name="theme-color" content="#d5e0e5">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+  <a class="skip" href="#menu">Skip to the menu</a>
 
-  <!-- ALERT BAR -->
-  <div class="alert-bar">
-    <span class="dot"></span>
-    <span>Lookover · Open Request for Partners</span>
-    <span>·</span>
-    <span>EU AI Act Enforcement: August 2026</span>
-    <span>·</span>
-    <span>lookover.io</span>
-    <span class="dot"></span>
-  </div>
-
-  <div class="container">
-
-    <!-- HERO -->
-    <section class="hero">
-      <p class="hero-eyebrow">Product Engineer &amp; Founder · Bengaluru / Remote</p>
-      <h1>SIDHARTHA<br /><span>MALLICK</span></h1>
-      <p class="hero-subtitle">Building at the intersection of Agentic Systems, Compliance, and Privacy.</p>
-
-      <div class="hero-stats">
-        <div class="stat-block">
-          <div class="stat-number">40M+</div>
-          <div class="stat-label">MAU Infrastructure</div>
-        </div>
-        <div class="stat-block">
-          <div class="stat-number">48H</div>
-          <div class="stat-label">Concept to MVP</div>
-        </div>
-        <div class="stat-block">
-          <div class="stat-number">1.5M+</div>
-          <div class="stat-label">Companies Indexed</div>
-        </div>
-        <div class="stat-block">
-          <div class="stat-number">1M+</div>
-          <div class="stat-label">Distribution Impressions</div>
-        </div>
-      </div>
-
-      <div class="hero-cta">
-        <a href="https://lookover.io" class="btn btn-primary" target="_blank" rel="noopener">Partner with Lookover</a>
-        <a href="https://github.com/msidhartha7" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://linkedin.com/in/msidhartha7" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://msidhartha7.github.io/content/" class="btn btn-ghost" target="_blank" rel="noopener">Notes</a>
-      </div>
-    </section>
-
-    <!-- 01 · CURRENT FOCUS -->
-    <section class="section">
-      <div class="section-header">
-        <span class="section-number">01</span>
-        <span class="section-badge badge-blue">Current Focus</span>
-        <h2 class="section-title">The Mission</h2>
-        <div class="section-rule"></div>
-      </div>
-
-      <div class="feature-card">
-        <p class="feature-card-eyebrow">Lookover · Founder · January 2026 – Present</p>
-        <h3>Solving the Trust Gap</h3>
-        <p class="tagline">The layer enterprises need before they can ship AI agents to production.</p>
-        <p><strong>The Problem:</strong> Enterprises can build AI agents. They can't deploy them. The blocker isn't capability — it's verifiable accountability. CISOs and Legal teams can't sign off on systems they can't audit.</p>
-        <p><strong>The Product:</strong> An asynchronous logger designed for active compliance monitoring and real-time risk flagging — built specifically for production AI agents.</p>
-        <p><strong>The Thesis:</strong> As the EU AI Act moves toward full enforcement in August 2026, audit trails move from "nice to have" to a legal requirement. Lookover is the infrastructure layer for that shift.</p>
-        <p><strong>Initial Vertical:</strong> Customer Support agents — where the risk of hallucination or PII leakage is highest, and where CISOs need a defensible paper trail.</p>
-        <div class="feature-card-footer">
-          <div class="status-pill">
-            <span class="status-dot"></span>
-            Open Request for Design Partners
-          </div>
-          <a href="https://lookover.io" class="btn btn-primary" target="_blank" rel="noopener">lookover.io →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02 · VENTURES -->
-    <section class="section">
-      <div class="section-header">
-        <span class="section-number">02</span>
-        <span class="section-badge badge-amber">Ventures</span>
-        <h2 class="section-title">Founded &amp; Shipped</h2>
-        <div class="section-rule"></div>
-      </div>
-
-      <div class="card-grid">
-        <div class="card amber">
-          <p class="card-label">Founder</p>
-          <h4>The Invoice App</h4>
-          <p class="card-date">March 2026 – Present</p>
-          <p>Snap your quote. Send a pro invoice. Get paid in 10 seconds. Built for creative solopreneurs who need to bridge the gap between a handwritten quote and a professional payment link or PDF — without the overhead of legacy invoicing software.</p>
-          <div class="card-metrics">
-            <div class="metric">
-              <strong>48H</strong>
-              <span>Concept to MVP</span>
-            </div>
-            <div class="metric">
-              <strong>Solopreneurs</strong>
-              <span>Primary Market</span>
-            </div>
-          </div>
-          <a href="https://invoice-app.store" class="card-link" target="_blank" rel="noopener">invoice-app.store</a>
-        </div>
-
-        <div class="card green">
-          <p class="card-label">Founder · Wind-Down</p>
-          <h4>InvestorSync</h4>
-          <p class="card-date">January 2025 – Present</p>
-          <p>AI-based startup–investor matching platform for the Indian market. Scaled to 1M+ impressions and 12k+ reactions through automated LinkedIn and web distribution. Indexed 1.5M+ Indian companies and curated a database of 100k+ global investors. Recognized limited market depth and pivoted resources to AI compliance.</p>
-          <div class="card-metrics">
-            <div class="metric">
-              <strong>1M+</strong>
-              <span>Impressions</span>
-            </div>
-            <div class="metric">
-              <strong>100k+</strong>
-              <span>Investors Curated</span>
-            </div>
-          </div>
-          <a href="https://investorsync.in" class="card-link" target="_blank" rel="noopener">investorsync.in</a>
-        </div>
-
-        <div class="card blue">
-          <p class="card-label">Founder</p>
-          <h4>Privyy</h4>
-          <p class="card-date">December 2025 – March 2026</p>
-          <p>Secure AI platform for professionals to process confidential data without training risks. Features encrypted-at-rest storage, client-side key generation, and access to 20+ open-source models including Llama and DeepSeek. Built for legal, healthcare, and engineering teams that require full data sovereignty.</p>
-          <div class="card-metrics">
-            <div class="metric">
-              <strong>20+</strong>
-              <span>OSS Models</span>
-            </div>
-            <div class="metric">
-              <strong>Legal · Health · Eng</strong>
-              <span>Target Verticals</span>
-            </div>
-          </div>
-          <a href="https://privyy.io" class="card-link" target="_blank" rel="noopener">privyy.io</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 · PROFESSIONAL EXPERIENCE -->
-    <section class="section">
-      <div class="section-header">
-        <span class="section-number">03</span>
-        <span class="section-badge badge-blue">Engineering</span>
-        <h2 class="section-title">Professional Experience</h2>
-        <div class="section-rule"></div>
-      </div>
-
-      <div class="exp-block blue">
-        <div class="exp-header">
-          <div>
-            <h4>GoTo Group</h4>
-            <p style="font-size: 13px; color: var(--muted); margin-top: 3px;">Software Engineer — Mini Apps Platform</p>
-          </div>
-          <div class="exp-meta">
-            August 2022 – Present<br />Jakarta, Indonesia
-          </div>
-        </div>
-        <ul>
-          <li>Engineering core infrastructure supporting 1,000+ merchants and serving <strong style="color: var(--text);">40M+ Monthly Active Users</strong> (5M+ DAU).</li>
-          <li>Spearheaded the iOS integration of the A+ MiniApp SDK and architected the foundational <strong style="color: var(--text);">GoPay MiniApp SDK</strong> used across multiple providers including WebView, Alipay, and Alicloud.</li>
-          <li>Led deep technical exploration into browser sandboxing and security policies to mitigate in-app WebView vulnerabilities at scale.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 04 · CORE MODULES -->
-    <section class="section">
-      <div class="section-header">
-        <span class="section-number">04</span>
-        <span class="section-badge badge-green">R&amp;D</span>
-        <h2 class="section-title">Core Modules &amp; Research</h2>
-        <div class="section-rule"></div>
-      </div>
-
-      <div class="module-grid">
-        <div class="module-card green">
-          <p class="module-label">Lead Developer</p>
-          <h4>Grimlock</h4>
-          <p>Robust, cross-platform cryptographic library for secure key management and message encryption. Identical implementations in Go and TypeScript ensure seamless interoperability across the full stack.</p>
-          <div class="code-block">
-            X25519 ECDH + AES-256-GCM<br />
-            BIP39 Mnemonic Recovery<br />
-            Secure Memory Erasure
-          </div>
-          <a href="https://msidhartha7.github.io/grimlock-public/" class="card-link" target="_blank" rel="noopener" style="margin-top: 12px; color: var(--green);">grimlock-public</a>
-          <p style="font-size: 12px; color: var(--faint); font-family: var(--font-mono); margin-top: 8px;">Go · TypeScript · Cross-platform</p>
-        </div>
-
-        <div class="module-card purple">
-          <p class="module-label purple-label">Researcher</p>
-          <h4>Appsflow</h4>
-          <p>Investigated the feasibility of a privacy-focused Mobile Measurement Partner (MMP) platform. Deep exploration into app attribution methodologies and data security within the mobile ecosystem — examining where attribution data flows, where it leaks, and how to build a privacy-preserving alternative.</p>
-          <div style="margin-top: 16px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--purple);">Mobile Attribution · Privacy · MMP Architecture</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 · BEYOND THE BUILD -->
-    <section class="section" style="border-bottom: none;">
-      <div class="section-header">
-        <span class="section-number">05</span>
-        <span class="section-badge badge-purple">Human</span>
-        <h2 class="section-title">Beyond the Build</h2>
-        <div class="section-rule"></div>
-      </div>
-
-      <div class="interest-grid">
-        <div class="interest-card">
-          <div class="interest-icon">☕</div>
-          <h4>Manual Coffee Brewing</h4>
-          <p>I treat my morning ritual like an engineering experiment. Manual grinder, controlled variables, dial-in techniques. The pursuit of the perfect cup is the same loop as shipping good software: iterate until the signal is clean.</p>
-        </div>
-
-        <div class="interest-card">
-          <div class="interest-icon">✈</div>
-          <h4>Travel &amp; Exploration</h4>
-          <p>I travel to reset the Build → Measure → Learn loop. New environments surface product gaps and cultural shifts that code alone can't reveal. The best product ideas come from noticing friction in places you didn't expect.</p>
-        </div>
-
-        <div class="interest-card">
-          <div class="interest-icon">⚡</div>
-          <h4>Continuous Tinkering</h4>
-          <p>PoseNet models on Android at 12+ FPS. News verticals with 500k+ views. The Simple Loop drives everything: Build; Measure; Learn. If it can be shipped, it should be shipped — and then measured honestly.</p>
-        </div>
-      </div>
-    </section>
-
-  </div>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="container">
-      <div class="footer-inner">
-        <span class="footer-name">SIDHARTHA MALLICK</span>
-        <span class="footer-meta">Product Engineer &amp; Founder · 2026</span>
-        <span class="footer-meta">lookover.io · invoice-app.store</span>
-      </div>
+  <header class="top">
+    <a class="top-menu" href="#menu">Just show me the menu</a>
+    <div class="top-tools">
+      <button type="button" id="light" class="js-only">Night</button>
+      <button type="button" id="sound" class="js-only">Sound</button>
+      <a class="btn" href="mailto:mallicksidhartha7@gmail.com">Email me</a>
     </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <div class="intro">
+        <h1 id="name">Sidhartha Mallick</h1>
+        <p>I co-founded Investorsync, where founders find the right investors. I also build mini apps at GoPay, used by 35M+ people a month. <span class="js-only">Every project here is a bag of beans, so pick one and brew it.</span></p>
+      </div>
+
+      <div class="bench js-only" id="bench">
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <div id="bags" class="bags" role="group" aria-label="Pick a project to brew"></div>
+        <div class="counter">
+          <p id="say" role="status">Pick a bag. Drag it to the grinder, or just tap it.</p>
+          <button type="button" id="hold" class="btn" hidden>Hold to grind</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="menu" class="menu" tabindex="-1">
+
+      <article class="house" id="investorsync" data-project="investorsync">
+        <div class="words">
+          <h2>Investorsync</h2>
+          <p class="lead">A lot of fundraising is working out who to write to. Investorsync does that part.</p>
+          <p>It holds 221,000 investor profiles and 104,000 named partner contacts, with curated shortlists to start from. If you'd rather not run the outreach, our team can. If you'd rather ask your AI, there's an MCP server.</p>
+          <p>We also publish <a href="https://fundersnfounders.substack.com/">The Sync Report</a>: who raised, how much, and who wrote the cheque. I co-founded Investorsync with Aayush Sood in January 2025.</p>
+          <p><a class="btn" href="https://www.investorsync.in/">Try Investorsync</a></p>
+        </div>
+        <div class="toy" data-toy="investors"></div>
+        <a class="shot" href="https://www.investorsync.in/"><img src="assets/investorsync.jpg" width="1280" height="860" loading="lazy" alt="Investorsync home page, with the heading Find the investors who'll fund you"></a>
+      </article>
+
+      <article class="daily" id="gopay" data-project="gopay">
+        <div class="words">
+          <h2>GoPay</h2>
+          <p class="lead">My day job since August 2022, at GoTo Group in Bengaluru.</p>
+          <p>Mini apps are small apps that merchants run inside GoPay. I designed the first architecture for them, which now connects 2,000 merchants with the 35M+ people who use GoPay each month.</p>
+          <p>I also built its global search, shipped services like parking and Google Play payments, and led our research into browser sandboxing and WebView security.</p>
+        </div>
+        <div class="toy" data-toy="miniapps"></div>
+      </article>
+
+      <section class="origins" aria-labelledby="origins-h">
+        <h2 id="origins-h">Single origins</h2>
+        <p class="section-note">Smaller things I've made, start to finish.</p>
+
+        <article id="pipli" data-project="pipli">
+          <div class="words">
+            <h3>Pipli Stories</h3>
+            <p>A new bedtime story every night, starring your child, their grandparents, even the dog. It's audio only, for ages 3 to 10, in English and Hindi.</p>
+            <p><a href="https://piplistories.com/">Hear one at piplistories.com</a></p>
+          </div>
+          <div class="toy" data-toy="story"></div>
+          <a class="shot" href="https://piplistories.com/"><img src="assets/pipli.jpg" width="1000" height="672" loading="lazy" alt="Pipli Stories home page, with the heading Bedtime they look forward to"></a>
+        </article>
+
+        <article id="pause" data-project="pause">
+          <div class="words">
+            <h3>Pause &amp; Pitch</h3>
+            <p>I built this to judge my own delivery on camera. Record a take and it hears how you talk, not what you say, then shows you where to breathe, lift and land.</p>
+            <p><a href="https://www.pause-and-pitch.site/">Try a take at pause-and-pitch.site</a></p>
+          </div>
+          <div class="toy" data-toy="pause"></div>
+          <a class="shot" href="https://www.pause-and-pitch.site/"><img src="assets/pause.jpg" width="1000" height="672" loading="lazy" alt="Pause and Pitch home page, with the heading Your voice is the hook"></a>
+        </article>
+
+        <article id="invoice" data-project="invoice">
+          <div class="words">
+            <h3>The Invoice App</h3>
+            <p>Snap a handwritten quote, send a proper invoice. It's for freelancers and contractors who'd rather be doing the work. The first version took 48 hours.</p>
+            <p><a href="https://www.invoice-app.store/">See it at invoice-app.store</a></p>
+          </div>
+          <div class="toy" data-toy="invoice"></div>
+          <a class="shot" href="https://www.invoice-app.store/"><img src="assets/invoice.jpg" width="1000" height="672" loading="lazy" alt="The Invoice App home page"></a>
+        </article>
+
+        <article id="grimlock" data-project="grimlock">
+          <div class="words">
+            <h3>Grimlock</h3>
+            <p>End-to-end encryption that produces matching bytes in Go, TypeScript and Python, so anything your server locks, your app can open. We built it for Privyy.</p>
+            <p><a href="https://msidhartha7.github.io/grimlock-public/">Read how Grimlock works</a></p>
+          </div>
+          <div class="toy" data-toy="lock"></div>
+        </article>
+
+        <article id="jullay" data-project="jullay">
+          <div class="words">
+            <h3>Jullay Coffee</h3>
+            <p>A website for a neighbourhood coffee shop in HSR Layout, Bengaluru. You walk in, pick a mug off the wall and order at the bar.</p>
+            <p><a href="https://www.jullay.coffee/">Walk in at jullay.coffee</a></p>
+          </div>
+          <a class="shot keep" href="https://www.jullay.coffee/"><img src="assets/jullay.jpg" width="1000" height="672" loading="lazy" alt="The Jullay website: an illustrated green shopfront with a striped awning and an open sign"></a>
+        </article>
+      </section>
+
+      <section class="small" aria-labelledby="small-h">
+        <div class="words">
+          <h2 id="small-h">Small batches</h2>
+          <p class="section-note">Open source, free to take home.</p>
+          <dl>
+            <div><dt><a href="https://msidhartha7.github.io/eu-ai-act/">EU AI Act Explorer</a></dt><dd>The whole law, made readable.</dd></div>
+            <div><dt><a href="https://github.com/msidhartha7/investors-mcp">investors-mcp</a></dt><dd>Lets an AI query a MongoDB database without being able to change it. Written in Go.</dd></div>
+            <div><dt><a href="https://www.npmjs.com/package/lru-cache-js-map">lru-cache-js-map</a></dt><dd>A small cache that forgets the oldest thing first.</dd></div>
+            <div><dt><a href="https://www.npmjs.com/package/splitwise-js-map">splitwise-js-map</a></dt><dd>Settles a group's debts in fewer payments.</dd></div>
+          </dl>
+        </div>
+        <div class="toy" data-toy="split"></div>
+      </section>
+
+      <section class="finished" aria-labelledby="finished-h">
+        <h2 id="finished-h">Finished cups</h2>
+        <p class="section-note">Closed now, and worth making.</p>
+        <p><strong>Lookover</strong> kept audit trails for AI agents, so a company could show what its agents did and why. February to April 2026.</p>
+        <p><strong>Privyy</strong> was a private AI workspace for confidential files, with keys made on your own device. December 2025 to March 2026. Grimlock came out of it.</p>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-h">
+        <!-- Photo: save it as assets/me.jpg, then uncomment the next line.
+        <img class="me" src="assets/me.jpg" width="640" height="800" alt="Sidhartha Mallick"> -->
+        <div class="words">
+          <h2 id="about-h">Tasting notes</h2>
+          <p class="lead">Build; Measure; Learn. I run most of my life on that loop, coffee included.</p>
+          <p>I brew by hand every morning: manual grinder, one variable at a time. I make software the same way. Get it in front of people early, look honestly at what happened, then change one thing.</p>
+        </div>
+        <ol class="path">
+          <li><span>2022 to now</span> GoTo Group, software engineer on GoPay</li>
+          <li><span>2022</span> BrowserStack, engineering intern: networking and DNS</li>
+          <li><span>2021</span> Quinn, frontend intern: analytics and video processing</li>
+          <li><span>2020 to 2021</span> Juglr, full stack: pose tracking for workouts, on Android phones</li>
+          <li><span>2018 to 2022</span> IIIT Bhubaneswar, B.Tech in computer science</li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="last">
+    <h2>One more cup?</h2>
+    <p>Tell me what you're building, or who you're trying to raise from.</p>
+    <p><a class="btn big" href="mailto:mallicksidhartha7@gmail.com">Email me</a></p>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/mallicksidhartha7/">LinkedIn</a></li>
+      <li><a href="https://x.com/m_sidhartha07">X</a></li>
+      <li><a href="https://github.com/msidhartha7">GitHub</a></li>
+      <li><a href="https://fundersnfounders.substack.com/">Substack</a></li>
+      <li><a href="https://msidhartha7.github.io/content/">Notes</a></li>
+    </ul>
   </footer>
 
+  <dialog id="card" aria-labelledby="card-title">
+    <p id="card-pour"></p>
+    <div id="card-body"></div>
+    <form method="dialog"><button class="btn" id="card-close">Put it on the tray</button></form>
+  </dialog>
+
+  <script src="js/toys.js" defer></script>
+  <script src="js/bench.js" defer></script>
 </body>
 </html>

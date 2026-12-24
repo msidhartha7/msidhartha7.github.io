@@ -86,3 +86,6 @@ $RECYCLE.BIN/
 *.temp
 .tmp
 .temp
+
+# local preview config
+.claude/
