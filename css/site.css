@@ -4,6 +4,7 @@
   --ink: #191d22;
   --soft: #46525b;
   --line: #a3b3bc;
+  --edge: #657883;
   --steel: #b9c7ce;
   --accent: #ffc51f;
   --on-accent: #191d22;
@@ -20,6 +21,7 @@
   --ink: #eef3f6;
   --soft: #b6c3d2;
   --line: #4d5c7c;
+  --edge: #7587ab;
   --steel: #3a4867;
   color-scheme: dark;
 }
@@ -147,7 +149,7 @@ html:not(.js) .toy { display: none; }
 .toy .fine { font-size: 1rem; color: var(--soft); margin: 14px 0 0; }
 .toy label { font-weight: 600; }
 .toy input[type=text], .toy input[type=number], .toy textarea {
-  width: 100%; border: 2px solid var(--line); border-radius: 10px; background: var(--paper); padding: .5em .7em; font-size: 1.0625rem;
+  width: 100%; border: 2px solid var(--edge); border-radius: 10px; background: var(--paper); padding: .5em .7em; font-size: 1.0625rem;
 }
 .small .toy input { background: var(--wall) !important; }
 .toy .do { margin-top: 14px; }
@@ -155,7 +157,7 @@ html:not(.js) .toy { display: none; }
 .chips legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
 .chips label { position: relative; font-weight: 500; }
 .chips input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-.chips span { display: block; padding: .35em .85em; border-radius: 999px; border: 2px solid var(--line); background: var(--paper); }
+.chips span { display: block; padding: .35em .85em; border-radius: 999px; border: 2px solid var(--edge); background: var(--paper); }
 .chips input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .chips input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
 
@@ -181,6 +183,7 @@ html:not(.js) .toy { display: none; }
 .story .title { font: 400 clamp(1.6rem, 3vw, 2.2rem)/1.1 var(--display); min-height: 2.2em; margin: 0 0 18px; overflow-wrap: anywhere; }
 .story .title em { font-style: normal; color: var(--accent); }
 .story input { background: #2b3770 !important; border-color: #6472b5 !important; color: #fff; }
+.story input::placeholder { color: #c5cdf0; opacity: 1; }
 .story .fine { color: #c5cdf0; }
 .story :focus-visible { outline-color: #fff; }
 
